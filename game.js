@@ -51,7 +51,7 @@ function streetcar(x) {
 }
 function shopfront(b, x) {
   const [col, shade, light] = [['#b0543f','#8c3f30','#c4695a'], ['#c9a06b','#a67f4f','#dcb884'], ['#8f4a3c','#70372c','#a55d4d'], ['#6f8b86','#566f6b','#85a19c'], ['#a86a45','#865033','#bd8059']][b.s % 5];
-  const base = GROUND - 4, y = base - b.h, trim = '#e8dcc6';
+  const base = GROUND, y = base - b.h, trim = '#e8dcc6';
   R(x, y, b.w, b.h, col);
   for (let j = 5; j < b.h - 70; j += 4) { R(x, y + j, b.w, 1, shade); for (let i = (j % 8 ? 2 : 7); i < b.w; i += 11) R(x + i, y + j - 3, 1, 3, shade); }  // brickwork
   R(x - 2, y, b.w + 4, 4, trim); R(x, y + 4, b.w, 2, '#b8ac96');

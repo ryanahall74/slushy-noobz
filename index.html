@@ -17,10 +17,34 @@ button{font:bold 14px monospace;width:62px;height:62px;border:2px solid #fff9;bo
 button[data-k=jump]{width:72px;height:72px}
 #turn{display:none;position:fixed;inset:0;background:#0b0d18;color:#fff;font:bold 20px monospace;align-items:center;justify-content:center;z-index:2}
 @media (orientation:portrait){#turn{display:flex}}
+#install{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;overflow:auto;
+  padding:16px max(24px,env(safe-area-inset-right)) 16px max(24px,env(safe-area-inset-left));background:#0b0d18;color:#fff;font:16px/1.5 monospace;text-align:center}
+#install[hidden]{display:none}
+#install h1{margin:0;font-size:22px;color:#4fe3ff}
+#install p,#install ol{margin:0}
+#install ol{text-align:left}
+#install button{width:auto;height:auto;border-radius:10px;padding:10px 18px}
 </style>
 </head>
 <body>
 <canvas id="c" width="320" height="180"></canvas>
+<div id="install" hidden>
+  <h1>SLUSHY NOOBZ</h1>
+  <p>For full screen, add the game to your Home Screen:</p>
+  <ol>
+    <li>Open this page in <b>Safari</b></li>
+    <li>Tap <b>Share</b>, then <b>Add to Home Screen</b></li>
+    <li>Open it from the new icon and turn your phone sideways</li>
+  </ol>
+  <button id="skip">Play in the browser</button>
+</div>
+<script>
+  // only on iPhone and iPad, and not once launched from the Home Screen
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const installed = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  install.hidden = !ios || installed;
+  skip.addEventListener('click', () => install.hidden = true);
+</script>
 <div id="turn">Turn your iPhone sideways</div>
 <div id="pad">
   <div><button data-k="left">&#9664;</button><button data-k="right">&#9654;</button></div>

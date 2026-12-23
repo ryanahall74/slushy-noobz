@@ -241,7 +241,7 @@ function press(k) {
 const MAP = {ArrowLeft:'left', a:'left', ArrowRight:'right', d:'right', ArrowUp:'jump', w:'jump', ' ':'jump', u:'umbrella', e:'umbrella', c:'swap', Tab:'swap'};
 addEventListener('keydown', e => { const k = MAP[e.key.length > 1 ? e.key : e.key.toLowerCase()]; if (!k) return; e.preventDefault(); if (!e.repeat) press(k); keys[k] = true; });
 addEventListener('keyup', e => { keys[MAP[e.key.length > 1 ? e.key : e.key.toLowerCase()]] = false; });
-for (const b of document.querySelectorAll('button')) {
+for (const b of document.querySelectorAll('#pad button')) {
   b.addEventListener('pointerdown', e => { e.preventDefault(); keys[b.dataset.k] = true; press(b.dataset.k); });
   for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => keys[b.dataset.k] = false);
 }

@@ -250,7 +250,7 @@ const inPuddle = x => puddles.some(p => x > p.x && x < p.x + p.w);
 function splash(c, big) {
   const n = big ? (c.boots ? 34 : 22) : 3;
   for (let i = 0; i < n; i++) splashes.push({x: c.x + (Math.random() - .5) * 16, y: GROUND, vx: (Math.random() - .5) * (big ? 3.4 : 1.2), vy: -Math.random() * (big ? 3.2 : 1.4) - .4, life: 40});
-  if (big) { c.say = c.boots ? 'WATER YOU TALKING ABOUT?' : 'TOE-TALLY SOAKED!'; c.sayT = 100; }
+  if (big) { c.say = c.boots ? 'WATER YOU TALKING ABOUT?' : 'MANGOOO!'; c.sayT = 100; }
 }
 
 function update() {
